@@ -47,6 +47,10 @@ public class TrayIcon: NSView {
     public init() {
         super.init(frame: NSRect.zero)
         statusItem = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
+        if #available(macOS 10.12, *) {
+            let bundleIdentifier = Bundle.main.bundleIdentifier ?? "tray_manager"
+            statusItem?.autosaveName = NSStatusItem.AutosaveName("\(bundleIdentifier).tray_manager.status_item")
+        }
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.maximumLineHeight = 9
         paragraphStyle.minimumLineHeight = 9
